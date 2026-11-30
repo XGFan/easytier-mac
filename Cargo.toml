@@ -19,6 +19,11 @@ rust-version = "1.95"
 panic = "unwind"
 debug = 2
 
+# 只对 workspace 之外的包(vendor/EasyTier 里的 easytier 等,本仓库只用不改)关掉增量编译,
+# bridge/supervisor 仍是增量的。不影响运行行为,是本仓库自己的设置,不需要同步到 fork。
+[profile.dev.package."*"]
+incremental = false
+
 [profile.release]
 panic = "abort"
 lto = true

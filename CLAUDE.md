@@ -27,6 +27,15 @@ macOS 原生 EasyTier 客户端(SwiftUI 菜单栏 GUI + root supervisor),从 XGF
 - 测试:`cargo build -p easytier-supervisor && cargo test -p easytier-supervisor -p easytier-mac-bridge`——bridge 的集成测试(`bridge/tests/dev_supervisor.rs`)会从 `target/debug/` 找 supervisor 二进制拉真进程,必须先 build。
 - 实机验证脚本 `scripts/m0{a,b,c}-*.sh` 覆盖单测测不到的场景(信号残留/daemon 行为/孤儿化),改 supervisor 生命周期逻辑后跑一遍对应脚本。
 
+## 构建缓存
+
+两个 workspace 各有一个 target:根 `target/`(bridge、supervisor)和 `vendor/EasyTier/target/`(`scripts/build-core.sh` 编的 core)。vendor 里的代码只用不改,所以:
+
+- `scripts/build-core.sh` 以 `CARGO_INCREMENTAL=0` 构建。
+- 根 `Cargo.toml` 设了 `[profile.dev.package."*"] incremental = false`:vendor 进来的 easytier 等包不做增量编译,bridge/supervisor 照常增量。它只影响缓存、不影响运行行为,不在"`[profile]` 与 fork 根保持一致"的范围内,也不要同步到 fork。2026-11-30 实测:根 `target/` 从零构建 6.5G → 4.4G、87s → 71s,改 bridge 后重编 2.6s → 2.3s。
+- 一轮开发结束后可以清掉两个 target:根目录 `cargo clean`,再 `cargo clean --manifest-path vendor/EasyTier/Cargo.toml`。已安装的 app、supervisor、core 不受影响。清完之后,跑 bridge 集成测试前先 `scripts/build-core.sh`(它用 debug core),安装 supervisor 前先 `scripts/build-core.sh --release`;`scripts/app-install.sh` 只构建 bridge,不构建 core。
+- 不要把这两个 target 和 fork checkout(`~/Developer/Tool/EasyTier`)合成一个 target 目录:各自的 `Cargo.lock` 不同,能复用的产物不到 3G;而且 fork checkout 也会产出 `easytier-core`,会覆盖 pin 的那个,m0 脚本或安装可能拿到 RPC 协议对不上的 core(ADR-0003)。
+
 ## 修改时的注意点
 
 - bridge 的 C 头 `bridge/include/easytier_bridge.h` 与 Swift 侧 `app/Sources/Bridge*.swift` 手工同步,改 FFI 先改头文件。

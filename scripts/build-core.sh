@@ -37,5 +37,6 @@ elif [ -n "${1:-}" ]; then
 fi
 
 echo "[build-core] cargo ${CARGO_ARGS[*]}"
-cargo "${CARGO_ARGS[@]}"
+# submodule 固定在 pin 的 commit,不在这里改代码,增量编译缓存用不上,只占空间。
+CARGO_INCREMENTAL=0 cargo "${CARGO_ARGS[@]}"
 echo "[build-core] 产物: ${REPO_ROOT}/vendor/EasyTier/target/${PROFILE}/easytier-core"
