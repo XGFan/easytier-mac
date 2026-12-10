@@ -148,7 +148,7 @@ supervisor 可能在崩溃恢复、janitor 兜底等场景下重复调用同一�
 
 ## 9. M2:native GUI(SwiftUI + Bridge)契约增补
 
-决策记录:GUI 转原生(docs/adr/0001)+ 单一用户所有只读配置(docs/adr/0002);术语见 CONTEXT.md。本节生效后,§8 仅对过渡期保留的 Tauri 版继续有效。
+决策记录:GUI 转原生(docs/adr/0001)+ 单一用户所有只读配置(docs/adr/0002);术语见 GLOSSARY.md。本节生效后,§8 仅对过渡期保留的 Tauri 版继续有效。
 
 - **目录**:`app/`(SwiftUI 菜单栏应用)+ `bridge/`(cdylib,cargo workspace member);`gui/`(Tauri)已在功能对等验收后整体删除(历史契约存档于 §8)。
 - **配置**:唯一 `~/Library/Application Support/EasyTier/config.toml`,GUI 只读;仅文件缺失时写入一次带注释模板(模板即格式文档,含常用字段说明);**不迁移** profiles/ 存量。校验 = `TomlConfigLoader` + `NetworkConfig::new_from_config` 双层解析。面板打开时重读重校;连接前必校,失败禁用连接;连接中文件与运行中配置不一致 → 提示「配置已修改,重新连接后生效」。

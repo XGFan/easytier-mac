@@ -25,7 +25,7 @@ macOS 原生 [EasyTier](https://github.com/EasyTier/EasyTier) 客户端:SwiftUI 
 - **bridge**:Rust cdylib/staticlib,把 supervisor 控制协议、core 管理 RPC、配置校验封成小 C API 给 Swift。机制归 Rust,策略(重启、恢复、设置)归 Swift。
 - **app**:macOS 14+ 菜单栏应用。单一只读配置 `~/Library/Application Support/EasyTier/config.toml`,用户自己编辑,GUI 只做校验/连接/断开。
 
-完整接口契约见 [DESIGN.md](DESIGN.md),术语表见 [CONTEXT.md](CONTEXT.md),决策记录见 [docs/adr/](docs/adr/)。
+完整接口契约见 [DESIGN.md](DESIGN.md),术语表见 [GLOSSARY.md](GLOSSARY.md),决策记录见 [docs/adr/](docs/adr/)。
 
 ## 仓库布局
 

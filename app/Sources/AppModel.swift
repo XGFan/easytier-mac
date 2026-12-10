@@ -12,7 +12,7 @@
 import SwiftUI
 import AppKit
 
-/// Connection lifecycle for the single network (CONTEXT.md: 连接/断开).
+/// Connection lifecycle for the single network (GLOSSARY.md: 连接/断开).
 enum ConnectionState: Sendable {
     case disconnected
     case connecting

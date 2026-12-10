@@ -10,7 +10,7 @@ macOS 原生 EasyTier 客户端(SwiftUI 菜单栏 GUI + root supervisor),从 XGF
 | bridge | `bridge/` | Rust staticlib/cdylib,supervisor 协议 + core RPC + 配置校验 → C ABI 给 Swift;path 依赖 `vendor/EasyTier/easytier`(仅公开 API) |
 | app | `app/` | SwiftUI(macOS 14+,xcodegen 工程);链接 bridge 的 .a(路径 `$(SRCROOT)/../target/<profile>`) |
 
-**DESIGN.md 是接口契约**(路径、launchd 键值、控制协议、生命周期、hooks、GUI 行为):改任何路径/协议/生命周期语义,先同步 DESIGN.md,再改代码/脚本。CONTEXT.md 是术语表;docs/adr/ 记决策(新决策按既有三段式:决定/理由/否决的替代方案)。
+**DESIGN.md 是接口契约**(路径、launchd 键值、控制协议、生命周期、hooks、GUI 行为):改任何路径/协议/生命周期语义,先同步 DESIGN.md,再改代码/脚本。GLOSSARY.md 是术语表;docs/adr/ 记决策(新决策按既有三段式:决定/理由/否决的替代方案)。
 
 ## 与 EasyTier fork 的关系
 
